@@ -47,3 +47,7 @@ if(NOT IDF_ACTUAL_VERSION VERSION_EQUAL IDF_PINNED_VERSION)
 endif()
 
 project(rotary_phone_gateway)
+
+# GCC's -Wformat-truncation fires on intentional snprintf bounds when inlining
+# under -Os; keep the warnings visible without failing the build.
+idf_build_set_property(COMPILE_OPTIONS "-Wno-error=format-truncation" APPEND)
