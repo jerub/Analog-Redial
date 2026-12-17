@@ -8,7 +8,7 @@
 #include "driver/usb_serial_jtag.h"
 #endif
 
-#define LOGBUF_SIZE 8192
+#define LOGBUF_SIZE 4096
 
 static char             s_buf[LOGBUF_SIZE];
 static size_t           s_head;   /* next write position, wraps */
