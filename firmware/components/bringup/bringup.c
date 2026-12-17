@@ -3475,7 +3475,7 @@ void bringup_console_start(void)
      * setup; its own task just never gets started (it waits forever on a
      * notification, on the small stack set above). */
     (void)repl;
-    xTaskCreate(console_task, "console", 4096, s_prompt, tskIDLE_PRIORITY + 2, NULL);
+    xTaskCreate(console_task, "console", 3072, s_prompt, tskIDLE_PRIORITY + 2, NULL);
 #else
     ESP_ERROR_CHECK(esp_console_start_repl(repl));
 #endif
